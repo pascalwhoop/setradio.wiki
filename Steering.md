@@ -6,6 +6,7 @@ SetRadio follows YouTube's *Up Next* chain from the set that is playing. You ste
 |---|---|---|
 | More like this | **Love** (♥) | `setradio love` |
 | Not now | **Skip** | `setradio skip` |
+| Undo a skip | Previous-track key, or ⏮ in Control Center | |
 | Never again | **Not for me** | `setradio ban` |
 | Play a link next | Copy it, then *Play copied link next* | `setradio next "<url>"` |
 | Play it right now | | `setradio playnow "<url>"` |

@@ -1,11 +1,15 @@
 # Troubleshooting
 
-Start here: `setradio status` and `setradio log 30`.
+Start here: `setradio doctor`. It checks everything and prints a fix for each problem. Then `setradio status` and `setradio log 30`.
 
 | Symptom | Fix |
 |---|---|
 | Menu shows *Setup needed: missing yt-dlp …* | `brew install yt-dlp ffmpeg deno` |
 | Downloads fail, *HTTP Error 403*, *Sign in to confirm* | `brew upgrade yt-dlp`. YouTube changes often. SetRadio pauses downloads for 10 min after a 403 |
+| *recommendations: Mix only (YouTube page changed?)* | YouTube changed its page, so SetRadio can't read Up Next. Music keeps playing from YouTube's mixes. Check for a SetRadio update, or see the pinned issue |
+| Downloads stop for a while | After a failure SetRadio retries with a pause (2 min, growing to 30 min). It drops a set only when YouTube says it is gone for good |
+| *config.json has an error* | A typo in the file. SetRadio keeps the old settings and never overwrites the file. `setradio doctor` shows the error |
+| Music paused by itself | It pauses when headphones or AirPods disconnect, and when the Mac sleeps. Press play |
 | Nothing plays after install | The first download takes 1–2 min. `setradio status` shows *Downloading …* |
 | *recommendations: anonymous (macOS blocks reading …)* | See [[Personal recommendations]] → First time |
 | The privacy switch turns itself off | `tccutil reset SystemPolicyAppDataDetailed com.pascalwhoop.setradio`, then switch it on again |
@@ -18,4 +22,4 @@ Start here: `setradio status` and `setradio log 30`.
 
 ## Report a bug
 
-Open an [issue](https://github.com/pascalwhoop/setradio/issues) with: macOS version, `yt-dlp --version`, `setradio status`, and `setradio log 50`.
+Open an [issue](https://github.com/pascalwhoop/setradio/issues) and paste the output of `setradio doctor` and `setradio log 50`.

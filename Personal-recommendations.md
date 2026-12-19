@@ -6,6 +6,8 @@ By default SetRadio asks YouTube anonymously. To get the *Up Next* you see when 
 setradio login chrome      # or: brave, edge, firefox, safari, vivaldi, opera, chromium
 ```
 
+Before it switches, SetRadio shows a dialog: *"Use your YouTube login from Chrome?"*. Click **Use Chrome**. An agent or script can't switch your login without that click.
+
 `setradio login chrome --check` only tests, and changes nothing. `setradio logout` goes back to anonymous.
 
 ## First time: allow access (once)
@@ -14,7 +16,7 @@ macOS protects every app's data, so the first `setradio login <browser>` fails w
 
 1. Open **System Settings → Privacy & Security**. macOS also shows a notification that SetRadio tried to access the browser's data.
 2. Switch **SetRadio** on for that browser.
-3. Run `setradio login <browser>` again.
+3. Run `setradio login <browser>` again and confirm the dialog.
 4. If macOS asks to use the **"Chrome Safe Storage"** (or "Brave Safe Storage") keychain item, click **Always Allow**. The browser encrypts its cookies with that key.
 
 **Safari** is different: it needs **Full Disk Access** for SetRadio (System Settings → Privacy & Security → Full Disk Access).
